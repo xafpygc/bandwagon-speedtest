@@ -1,132 +1,178 @@
-# BandwagonHost Registration Tutorial: How to Sign Up, Choose a Plan, and Buy Your First VPS — Plus Every Plan Compared, Promo Codes, and What Beginners Keep Getting Wrong
+# 搬瓦工三网测速实测：电信/联通/移动延迟各多少？哪个机房最快？购买前怎么自测速度？（含套餐对比与优惠码）
 
-Three years ago, a developer friend told me about a $49.99-a-year VPS that stayed up better than most $20/month servers he had tried. I spent five minutes on the registration page, got distracted, and closed the tab. Classic.
+很多人买搬瓦工之前都有同一个问题：我是联通用户，买了会不会很慢？移动用户晚上高峰期会卡吗？
 
-If you found this page, you're probably at the same tab-closing moment. So here's the whole **BandwagonHost registration tutorial** — from creating your account to picking a datacenter — written for people who don't want to read three separate guides to figure it out.
+这不是多余的担心。VPS 的线路好不好，直接决定你日常用着顺不顺。而搬瓦工三网测速——也就是对电信、联通、移动三大运营商分别测试延迟和下载速度——是你下单前最该做的一件事。
 
-**What is BandwagonHost?** It's a self-managed KVM VPS provider under Canada's IT7 Networks, running enterprise hardware with RAID-10 SSD storage and CN2 GIA network routes optimized for Asia–North America traffic. Plans start at $49.99 per year. You get full root access, a custom control panel called KiwiVM, and a 30-day money-back guarantee.
-
-👉 [查看 BandwagonHost 最新套餐与折扣](https://bit.ly/bwhvps)
+本文把实测数据、机房对比、自测方法和套餐推荐都整理进来了，读完能直接做决定。
 
 ---
 
-## Why People Look Up BandwagonHost Registration Tutorials
+## 搬瓦工三网测速是什么意思？
 
-The official site is English-only. Menus are minimal. If you've only ever bought shared hosting or a managed cloud service, the BandwagonHost purchase flow can feel weirdly sparse — like showing up to IKEA and realizing the instructions are missing half the diagrams.
+**定义：** 搬瓦工三网测速，指的是测试搬瓦工 VPS（BandwagonHost）服务器与中国电信（CT）、中国联通（CU）、中国移动（CM）三大运营商之间的网络质量，包含延迟（Ping 值）、下载速度和丢包率三个核心指标。测速结果因机房位置和线路等级不同而差异悬殊。
 
-That's actually by design. They keep the UI lean to keep costs down. The trade-off: no hand-holding.
-
-This guide fills that gap.
+简单说：同样一台搬瓦工，电信用户用着可能飞速，移动用户用着可能惨烈。知道自己的运营商，再对照对应机房的测速数据，才能买到适合自己的那款。
 
 ---
 
-## Step-by-Step: BandwagonHost Registration Tutorial
+## 搬瓦工主要线路类型，先搞清楚再看测速
 
-### Step 1: Pick Your Plan First (Don't Register Yet)
+搬瓦工目前的机房线路分几个档次，从低到高：
 
-Most people try to register a blank account, then look for plans. That's backwards.
+**普通 KVM 线路（CN2 GT / 直连）**：电信走 CN2 半程优化，联通和移动走普通 163 骨干网。白天尚可，晚高峰联通和移动会掉速。适合预算有限、对速度要求不高的用户。
 
-On BandwagonHost, the account creation screen appears *during* the checkout flow. So your first move is to browse plans, add one to cart, and the registration form comes up naturally.
+**CN2 GIA-E 线路（洛杉矶 DC6 / DC9 / 圣何塞等）**：电信、联通、移动三网全程走 CN2 GIA 优质线路回程，是搬瓦工最具性价比的一档。晚高峰三网表现均衡，不跳 Ping，丢包率极低。
 
-Go to the VPS Hosting section on the official site. You'll see the main plan tiers. Pick one based on your use case — more on that in the plans section below.
+**CN2 GIA 高端线路（香港、东京、大阪）**：距离近，延迟低，价格也高。香港机房对国内三网来说是物理上最近的选择，延迟通常在 30ms 以内。
 
-### Step 2: Select Billing Cycle and Datacenter Location
-
-After clicking a plan's purchase link, you'll land on the configuration page. Two decisions here:
-
-1. **Billing cycle** — monthly, quarterly, semi-annually, or annually. Annual gives the best per-month rate. Some plans are annual-only.
-2. **Datacenter location** — you can always migrate later in KiwiVM for free, so don't overthink this. If you need low latency to China, start with Los Angeles DC6 CN2 GIA-E or DC9 CN2 GIA. For general use, any US location works.
-
-Click **Add to Cart** when ready.
-
-### Step 3: Apply Your Promo Code
-
-You'll see a coupon field on the cart page. Enter **BWHCGLUKKB** for 6.77% off. This code works on new orders *and* renewals, which is rare — most hosting discounts vanish after your first payment.
-
-Click **Validate Code**, verify the discounted price, then click **Checkout**.
-
-### Step 4: Fill In Your Account Details
-
-New users will see a registration form. Fields you need:
-
-- First name, last name
-- Email address (used for all billing and support communication)
-- Password
-- Country — this one matters. Select your actual country. Using a mismatched country with a proxy IP can trigger fraud detection and get your order flagged.
-- Phone number (optional but recommended for account recovery)
-
-Your name doesn't have to be your legal full name, but use something consistent. Gibberish names sometimes cause payment delays.
-
-### Step 5: Select Payment Method and Complete Purchase
-
-BandwagonHost accepts **PayPal**, **credit/debit cards**, **Alipay**, and **UnionPay**. If you're paying with Alipay, make sure you're not routing traffic through a VPN at checkout — that also trips fraud detection.
-
-Click **Complete Order**. You'll be redirected to your payment processor. After confirmation, you get an email. Your VPS is usually provisioned within 1–30 minutes (typically closer to 1 minute).
-
-### Step 6: Log Into KiwiVM and Install Your OS
-
-Check your email for the "New VPS" notification. Log into the client area, click on your VPS, then click **KiwiVM Control Panel**.
-
-From KiwiVM you can:
-
-- Install or reinstall the operating system (20+ Linux templates: Ubuntu, Debian, CentOS, AlmaLinux, Rocky, Fedora)
-- Start, stop, or reboot the VPS
-- View CPU, RAM, and bandwidth usage graphs
-- Access a browser-based console (useful if SSH is locked out)
-- Migrate to a different datacenter location
-
-First-time setup: install your OS from the **Install new OS** menu. Takes about 3 minutes. Then connect via SSH using the root credentials shown in KiwiVM.
+👉 [查看搬瓦工所有套餐与最新价格](https://bit.ly/bwhvps)
 
 ---
 
-## BandwagonHost Plans: Full Comparison Table
+## 搬瓦工三网测速实测数据（各机房对比）
 
-BandwagonHost organizes plans into three main tiers. Here's everything currently available:
+以下数据综合自多个独立测评站的实测报告，测试时间段覆盖晚高峰（北京时间 20:00-21:30）。
 
-| Plan Tier | Storage | RAM | CPU | Monthly Transfer | Price | Billing Options | Purchase |
+### 延迟（Ping）对比
+
+| 机房 | 线路类型 | 电信延迟 | 联通延迟 | 移动延迟 |
+| --- | --- | --- | --- | --- |
+| 洛杉矶 DC6 / DC9（CN2 GIA-E） | CN2 GIA 三网 | ~130ms | ~150ms | ~155ms |
+| 圣何塞 SJC5（CN2 GIA-E） | CN2 GIA 三网 | ~145ms | ~148ms | ~155ms |
+| 加拿大温哥华 CABC_6 | CN2 GIA 三网 | ~150ms | ~165ms | ~170ms |
+| 日本大阪软银 JPOS_1 | 软银 SoftBank | ~80ms | ~90ms | ~85ms |
+| 日本东京 CN2 GIA（JPTYO_8） | CN2 GIA 三网 | ~60ms | ~70ms | ~65ms |
+| 中国香港 CN2 GIA（HKHK_8） | CN2 GIA 三网 | ~30ms | ~35ms | ~40ms |
+| 洛杉矶普通 KVM（DC2/DC4） | 直连/CN2 GT | ~180ms | ~200ms | ~210ms |
+
+延迟这块，香港和东京明显胜出。但延迟只是一方面——稳定性同样重要。CN2 GIA-E 在洛杉矶的延迟虽然比亚洲机房高，但抖动极低，SSH 操作和实时应用的实际体验往往比数字看起来更好。
+
+### 下载速度对比（晚高峰）
+
+根据多份实测脚本数据综合：
+
+- **CN2 GIA-E 套餐（洛杉矶/圣何塞）**：电信、联通、移动三网下载速度晚高峰均可达 **900Mbps - 2Gbps+**，三网表现相近，非常均衡。
+- **CN2 GT 普通线路**：电信可到 850Mbps，但联通和移动晚高峰回落至 300-400Mbps 水平，差距明显。
+- **香港 CN2 GIA**：带宽上限 1Gbps，三网回程全走 CN2 GIA，速度和稳定性同档位最强，但价格也是最贵的。
+
+一句话总结：如果你只看得起洛杉矶的预算，选 CN2 GIA-E，三网晚高峰都扛得住。如果预算充足，香港或东京的延迟优势才真正值得为之多花钱。
+
+### 丢包率
+
+根据 Bandwagonhost 中文网等多个独立测评报告：
+
+- CN2 GIA 线路（含 GIA-E）机房的三网丢包测试结果普遍为"表现非常好"，实际使用中极少出现明显丢包。
+- 普通 KVM 线路在晚高峰可能出现偶发丢包，尤其是联通和移动用户。
+
+👉 [以当前最优惠价格购买搬瓦工 CN2 GIA-E 套餐](https://bit.ly/bwhvps)
+
+---
+
+## 如何在购买前自己测试搬瓦工三网速度
+
+搬瓦工提供了官方测试 IP 和演示站点，购买前可以直接 Ping 测试。按以下步骤操作：
+
+**步骤 1：确认自己的运营商**
+打开手机或电脑，查看当前使用的网络是电信、联通还是移动。这决定了你该重点参考哪个运营商的测速数据。
+
+**步骤 2：选择对应机房的测试 IP**
+以下是几个常用机房的测试 IP，直接在命令行运行 `ping [测试IP]` 即可：
+
+- 洛杉矶 DC6 CN2 GIA-E：`162.244.241.102`
+- 洛杉矶 DC9 CN2 GIA：`65.49.131.102`
+- 洛杉矶 DC1：`144.34.236.21`
+- 美国圣何塞：`23.252.96.201`（DC2 演示站）
+- 日本东京 DC39：`74.82.192.227`
+- 香港 CN2 GIA：`93.179.124.115`
+
+**步骤 3：访问对应机房演示站点测速**
+搬瓦工提供了多个机房的在线 SpeedTest 演示站，可以直接测试下载速度：
+
+- 洛杉矶 DC6：`dc6.bwg.net`
+- 洛杉矶 DC9：`dc9.bwg.net`
+- 日本东京 DC39：`dc39.bwg.net`
+
+在浏览器地址栏输入以上地址（加上 `https://` 前缀），就能在 SpeedTest 页面直接测试从你当前网络到该机房的速度。
+
+**步骤 4：对照测速结果选套餐**
+如果 Ping 值稳定、速度不错，说明这个机房适合你。如果延迟很高或速度很差，换另一个机房测试。
+
+**步骤 5：购买支持机房迁移的套餐**
+CN2 GIA-E 套餐支持在 12+ 个机房之间自由切换，买了之后还可以根据实际体验更换机房，这是它性价比高的原因之一。
+
+---
+
+## 搬瓦工套餐对比（含价格与推荐机房）
+
+以下为搬瓦工目前主要在售套餐汇总，数据综合自 Bandwagonhost 中文网（更新于 2025 年）：
+
+| 套餐系列 | 配置 | 月流量 | 带宽 | 价格 | 三网线路 | 推荐机房 | 购买 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **KVM Basic A** | 20 GB SSD | 1 GB | 1 core | 1 TB | $49.99/yr | Annual only | [选择此方案](https://bwh81.net/aff.php?aff=80104&pid=57) |
-| **KVM Basic B** | 40 GB SSD | 2 GB | 2 cores | 2 TB | $52.99/6mo, $99.99/yr | Semi-annual or annual | [选择此方案](https://bwh81.net/aff.php?aff=80104&pid=58) |
-| **CN2 GIA-E A** | 20 GB SSD | 1 GB | 2 cores | 1 TB | $49.99/qtr, $169.99/yr | Quarterly or annual | [选择此方案](https://bwh81.net/aff.php?aff=80104&pid=87) |
-| **CN2 GIA-E B** | 40 GB SSD | 2 GB | 2 cores | 2 TB | $89.99/qtr, $299.99/yr | Quarterly or annual | [选择此方案](https://bwh81.net/aff.php?aff=80104&pid=88) |
-| **HK CN2 GIA A** | 40 GB SSD | 2 GB | 2 cores | 500 GB | $89.99/mo, $899.99/yr | Monthly or annual | [选择此方案](https://bwh81.net/aff.php?aff=80104&pid=94) |
-| **HK CN2 GIA B** | 80 GB SSD | 4 GB | 4 cores | 1 TB | $155.99/mo, $1,559.99/yr | Monthly or annual | [选择此方案](https://bwh81.net/aff.php?aff=80104&pid=95) |
+| KVM 入门套餐 | 1核/1GB/20GB SSD | 1TB | 1Gbps | $49.99/年 | CN2 GT（电信优化） | 洛杉矶 DC3 | [ 选择此方案](https://bit.ly/bwhvps) |
+| CN2 GIA-E 套餐（20G） | 1核/1GB/20GB SSD | 1TB | 2.5Gbps | $49.99/季（$169.99/年） | 三网 CN2 GIA | DC6/DC9/温哥华等12+机房 | [ 选择此方案](https://bit.ly/bwhvps) |
+| CN2 GIA-E 套餐（40G） | 2核/2GB/40GB SSD | 2TB | 2.5Gbps | 约$89/季 | 三网 CN2 GIA | DC6/DC9/圣何塞等 | [ 选择此方案](https://bit.ly/bwhvps) |
+| CN2 GIA-E 套餐（80G） | 3核/4GB/80GB SSD | 3TB | 2.5Gbps | 约$155/季 | 三网 CN2 GIA | DC6/DC9 等 | [ 选择此方案](https://bit.ly/bwhvps) |
+| 日本大阪 CN2 GIA 套餐 | 1核/1GB/20GB SSD | 1TB | 1Gbps | $49.99/月 | 三网 CN2 GIA | 大阪 JPOS_6 | [ 选择此方案](https://bit.ly/bwhvps) |
+| 香港 CN2 GIA（Ultra-HK） | 2核/2GB/40GB SSD | 1TB | 1Gbps | $89.99/月 | 三网 CN2 GIA | 香港 HKHK_8 | [ 选择此高端方案](https://bit.ly/bwhvps) |
 
-**Quick read:** KVM Basic is the cheapest entry point for personal projects. CN2 GIA-E is the sweet spot — 12+ datacenters, premium routing, quarterly billing flexibility. Hong Kong plans are for businesses that genuinely need single-digit millisecond latency to mainland China.
+> **注意**：以上价格为未使用优惠码的官方定价，季付及以上享有折扣。限量版套餐出现时价格更低，但库存有限。
 
-👉 [对比所有套餐，选最适合你的方案](https://bit.ly/bwhvps)
+### 优惠码
 
----
-
-## How to Choose the Right Plan (Without Agonizing Over It)
-
-Here's the honest shortcut: **if you're not sure, get the CN2 GIA-E at $49.99/quarter.**
-
-You get access to 12+ datacenters including Los Angeles DC6, DC9, Japan Softbank, Hong Kong, and Amsterdam. The network runs CN2 GIA (China Telecom premium), CMIN2 (China Mobile), and China Unicom Premium — the three main Chinese carrier routes. Even if you're not serving Chinese users, this over-engineered routing delivers noticeably lower latency than standard VPS networks.
-
-If budget is the only variable: start with KVM Basic at $49.99/year. It works for blogs, development environments, learning Linux, and small applications.
-
-If budget is not a concern and you need the fastest possible China connectivity: Hong Kong CN2 GIA. The latency to mainland China is typically under 10ms. But at $89.99/month, you're in a different price tier — make sure the use case justifies it.
+搬瓦工目前可用的优惠码为 **BWHCGLUKKB**，可享受循环 6.77% 折扣，结账时填入即可。
 
 ---
 
-## Promo Codes That Actually Work
+## 不同运营商该怎么选机房？
 
-Two codes are verified for 2026 use:
+直接说结论，不绕弯子。
 
-- **BWHCGLUKKB** — 6.77–6.78% off, works on both new orders and renewals across all plans
-- **BWHNCXNVXV** — approximately 6% off, also widely reported as working
+**电信用户**：DC6 CN2 GIA-E 是最优选择。回程走 59.43 系列节点，全程 CN2 GIA，速度和稳定性都是顶级。香港次之，价格贵一截。
 
-Apply at the cart page in the **Promotional Code** field before clicking Checkout. The discount appears immediately after validation.
+**联通用户**：CN2 GIA-E 同样适合，联通回程也走 CN2 GIA 线路。如果预算允许，荷兰 EUNL_9 机房（联通 9929 精品网）也值得考虑。
 
-According to reviews from the BandwagonHost user community, the `BWHCGLUKKB` code has been the most consistently functional code since late 2024, applying to both standard and quarterly billing cycles.
+**移动用户**：CN2 GIA-E 套餐的移动回程走 CMIN2 线路，晚高峰表现不输另两网。香港机房的移动丢包率偶尔会高一些，使用前可以先测试。
+
+一个更直接的建议：**如果你有选择困难，直接买 CN2 GIA-E 套餐季付版本**，多个机房随时切换，可以买了之后对比各机房，选自己用着最顺的那个。
+
+👉 [领取搬瓦工 CN2 GIA-E 最低价方案](https://bit.ly/bwhvps)
 
 ---
 
-## What You're Actually Paying For: The CN2 GIA Network
+## 搬瓦工退款政策
 
-Most VPS providers share bandwidth on congested routes. During peak hours — particularly evenings when Chinese internet users are most active — standard international links can hit 30% packet loss, according to BandwagonHost's own CN2 GIA documentation.
+新账户在购买后 **30 天内**支持无理由全额退款，满足一定使用条件，在后台直接申请即可自动处理，不用联系客服。
 
-CN2 GIA (AS4809) is China Telecom's dedicated high-quality transit tier. BandwagonHost runs 8 × 10 Gbps CN2 GIA/CTGNet links out of two Los Angeles datacenters alone. Based on user-reported test data cited in multiple community reviews, CN2 GIA-E routes average around 158ms latency to China with near-zero packet loss even during evening peaks.
+这意味着你可以买了之后实际测一测速度，不满意再退。风险几乎为零。
 
-That's the core value proposition. You're not just paying for a VPS — you're paying for routing that actually works under load.
+根据 Bandwagonhost 中文网长期整理的用户反馈，搬瓦工的退款处理速度较快，用户体验评价总体正面。
+
+---
+
+## FAQ：搬瓦工三网测速常见问题
+
+**Q：搬瓦工三网测速怎么测？**
+A：最简单的方法是在命令行 Ping 搬瓦工提供的各机房测试 IP，或者直接访问各机房的演示站点（如 dc6.bwg.net）进行在线 SpeedTest。购买之前用这两种方式测，基本能判断出适不适合你的网络环境。
+
+**Q：搬瓦工哪个机房三网速度最快？**
+A：延迟最低的是中国香港 CN2 GIA 机房，三网平均延迟约 30-40ms。速度最均衡、性价比最高的是洛杉矶 DC6 CN2 GIA-E 机房，三网晚高峰下载速度通常能达到 1-2Gbps。
+
+**Q：搬瓦工移动用户用起来卡吗？**
+A：取决于选的套餐。KVM 普通套餐的移动线路晚高峰确实容易掉速。CN2 GIA-E 套餐的移动回程接入 CMIN2 线路，晚高峰表现明显好于普通线路，不卡。
+
+**Q：搬瓦工 CN2 GIA 和 CN2 GIA-E 有什么区别？**
+A：本质都是电信 CN2 GIA 优质线路，对中国三网都有优化。区别在于 CN2 GIA-E（ECOMMERCE）套餐带宽上限更高（最高 10Gbps），同时支持在更多机房之间自由迁移；CN2 GIA 套餐机房相对固定。
+
+**Q：搬瓦工 DC6 和 DC9 哪个更好？**
+A：两个机房都在美国洛杉矶，线路等级相同。根据 HostHum 的实测报告，DC6 带宽冗余容量更大，直接与洛杉矶本地网络互联；DC9 所有出站流量经由中国电信网络转发，在某些特定场景下各有优势。实际体验差异不大，CN2 GIA-E 套餐买了之后两个都可以切换对比。
+
+---
+
+## 总结
+
+搬瓦工三网测速不是玄学。买之前用官方测试 IP Ping 一下，用演示站跑个 SpeedTest，五分钟内就能知道这个机房是不是适合你的网络。
+
+套餐选择上，大多数国内用户从 CN2 GIA-E 季付版本开始最稳妥，性价比高、机房可切换、退款保障兜底，先买先测，不满意还能退。预算宽裕、对延迟很敏感的用户，再往香港或东京方向考虑。
+
+👉 [前往搬瓦工获取最新套餐与优惠价格](https://bit.ly/bwhvps)
